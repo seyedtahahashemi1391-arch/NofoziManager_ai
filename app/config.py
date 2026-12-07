@@ -19,8 +19,10 @@ def load_settings() -> Settings:
     token = os.getenv("SPLUS_BOT_TOKEN", "").strip()
     admin_raw = os.getenv("ADMIN_ID", "").strip()
 
-    if not token or token.startswith("PUT_"):
-        raise RuntimeError("SPLUS_BOT_TOKEN is missing. Set it as an environment secret.")
+    if (not token or token.startswith(("PUT_", "YOUR_", "CHANGE_ME"))
+            or ":" not in token or any(ch.isspace() for ch in token)
+            or ">" in token or "termux-clipboard-get" in token):
+        raise RuntimeError("SPLUS_BOT_TOKEN is missing or malformed. Re-enter the real SoroushPlus bot token.")
     if not admin_raw.isdigit():
         raise RuntimeError("ADMIN_ID must be numeric. Use 0 for first-time ID discovery.")
 
