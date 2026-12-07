@@ -1,0 +1,20 @@
+services:
+  - type: worker
+    name: nofozi-manager
+    runtime: python
+    plan: 0.5c-512mb
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.bot
+    autoDeployTrigger: commit
+    envVars:
+      - key: SPLUS_BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: DATABASE_PATH
+        value: data/nofozi.sqlite3
+      - key: BOT_NAME
+        value: Nofozi Manager
+      - key: GAME_DISPLAY_NAME
+        value: Nɇptøn
