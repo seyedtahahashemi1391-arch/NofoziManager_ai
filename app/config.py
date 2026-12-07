@@ -22,7 +22,7 @@ def load_settings() -> Settings:
     if not token or token.startswith("PUT_"):
         raise RuntimeError("SPLUS_BOT_TOKEN is missing. Set it as an environment secret.")
     if not admin_raw.isdigit():
-        raise RuntimeError("ADMIN_ID must be the numeric ID of the bot owner.")
+        raise RuntimeError("ADMIN_ID must be numeric. Use 0 for first-time ID discovery.")
 
     database_path = os.getenv("DATABASE_PATH", "data/nofozi.sqlite3").strip()
     Path(database_path).parent.mkdir(parents=True, exist_ok=True)
