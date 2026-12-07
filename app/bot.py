@@ -21,9 +21,13 @@ bot = Bot(token=settings.splus_bot_token)
 dp = Dispatcher()
 
 
-def is_admin(message: Message) -> bool:
+def sender_id(message: Message):
     sender = getattr(message, "from_user", None)
-    return bool(sender and getattr(sender, "id", None) == settings.admin_id)
+    return getattr(sender, "id", None) if sender else None
+
+
+def is_admin(message: Message) -> bool:
+    return sender_id(message) == settings.admin_id
 
 
 async def deny(message: Message) -> None:
@@ -44,6 +48,15 @@ def main_keyboard():
     builder.button(text="ℹ️ راهنما")
     builder.adjust(2, 1)
     return builder.as_markup(resize_keyboard=True)
+
+
+@dp.message(Command("id"))
+async def show_sender_id(message: Message):
+    user_id = sender_id(message)
+    if user_id is None:
+        await message.answer("شناسه از پیام دریافت نشد؛ لطفاً پیام خصوصی بفرست.")
+        return
+    await message.answer(f"شناسه عددی شما: {user_id}\nاین شناسه را فقط در تنظیم ADMIN_ID قرار بده.")
 
 
 @dp.message(CommandStart())
