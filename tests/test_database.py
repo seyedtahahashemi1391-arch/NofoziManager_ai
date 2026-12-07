@@ -21,10 +21,21 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(self.db.count(), 0)
 
     def test_reject_invalid_room(self):
-        with self.assertRaises(ValueError):
-            self.db.add_room(3, 1)
-        with self.assertRaises(ValueError):
-            self.db.add_room(8, 8)
+        invalid_rooms = [(3, 1), (21, 1), (8, 0), (8, 8)]
+        for players, impostors in invalid_rooms:
+            with self.subTest(players=players, impostors=impostors):
+                with self.assertRaises(ValueError):
+                    self.db.add_room(players, impostors)
+
+    def test_list_is_newest_first(self):
+        first_id = self.db.add_room(8, 2)
+        second_id = self.db.add_room(10, 2)
+        rooms = self.db.list_rooms()
+        self.assertEqual([room["id"] for room in rooms], [second_id, first_id])
+
+    def test_delete_missing_room_returns_false(self):
+        self.assertFalse(self.db.delete_room(9999))
+        self.assertEqual(self.db.count(), 0)
 
 
 if __name__ == "__main__":
